@@ -1,0 +1,43 @@
+1 hány miskolci cím van
+SELECT COUNT(*) AS Miskolci_cimek
+FROM Cim
+WHERE Varos = 'Miskolc';
+
+Relaxbol: γ Count(*)→Miskolci_cimek(σVaros='Miskolc'(Cim))
+
+2 hány rendelés van állapot szerint
+SELECT allapot, COUNT(*) AS Rendelesek_szama
+FROM Rendeles
+GROUP BY allapot;
+
+ γ allapot;Count(*)→Rendelesek_szama(Rendeles)
+
+3 3500Ft nál drágább piizzák
+SELECT nev, ar, meret
+FROM Pizza
+WHERE ar > 3500;
+
+π nev, ar, meret(σ ar>3500(Pizza))
+
+4 rendelések átlag összege
+SELECT AVG(Rendeles.darab * Pizza.ar) AS Atlag_ar
+FROM Rendeles
+INNER JOIN Pizza ON Rendeles.pkod = Pizza.pkod;
+
+γ Avg(darab*ar)→Atlag_ar(Rendeles ⨝ Rendeles.pkod=Pizza.pkod Pizza)
+
+5 hány pizzát rendeltek összesen pizzafajta szerint
+SELECT Pizza.nev, SUM(Rendeles.darab) AS Osszes_darab
+FROM Rendeles
+INNER JOIN Pizza ON Rendeles.pkod = Pizza.pkod
+GROUP BY Pizza.nev;
+
+γ  Pizza.nev; Sum(darab)→Osszes_darab(Rendeles ⨝ Rendeles.pkod=Pizza.pkod Pizza)
+
+6 ki, milyen pizzát, hány darabot rendelt és mikor
+SELECT Vasarlo.nev AS Vasarlo_neve, Pizza.nev AS Pizza_neve, Rendeles.darab, Rendeles.datum
+FROM Rendeles
+INNER JOIN Vasarlo ON Rendeles.vkod = Vasarlo.vkod
+INNER JOIN Pizza ON Rendeles.pkod = Pizza.pkod;
+
+π Vasarlo.nev→Vasarlo_neve, Pizza.nev→Pizza_neve, darab, datum((Rendeles ⨝ Rendeles.vkod = Vasarlo.vkod Vasarlo) ⨝ Rendeles.pkod=Pizza.pkod Pizza)

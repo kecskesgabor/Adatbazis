@@ -1,0 +1,33 @@
+Az adatbázis egy pizzériának az adatbázisa, amely több nagyvárosban is megtalálható. Az adatbázis a rendeléseket segít lebonyolítani.
+4 táblából áll. Ezek a táblák a Vasarlo, Cim, Rendeles és Pizza nevezetű táblák.
+
+A Pizza tábla tartalmazza:
+- Pizzák nevét
+- árát
+- méretét
+- id-ét
+
+A Vasarlo tábla tartalmazza:
+- Vásárló nevét
+- id-ét
+
+A Cim tábla tartalmazza:
+- cím id-t
+- irányítószámot
+- Várost
+- a térség nevét (út, utca)
+- házszámot
+
+A rendelés tábla tartalmazza:
+- rendelés id-ét
+- dátum
+- darabszámot a rendelt pizza fajtából
+- rendelés állapotát
+
+
+Összekapcsolás szerint:
+- A Vasarlo tábla a Cim táblával ckod-al vannak összekötve. Mivel egy címen többen is lakhatnak.
+
+- A Rendeles tábla a Vasarlo táblával vkod-al van összekötve, így tudjuk hozzá kapcsolni hogy ki kötődik egy rendeléshez.
+
+-A Rendeles tábla a Pizza táblával a pkod-al szerint van összekötve, ami a rendelésen a pizza id-t adja meg.

@@ -1,0 +1,114 @@
+CREATE TABLE Cim
+(
+  ckod INT NOT NULL,
+  Varos VARCHAR(50) NOT NULL,
+  Terseg VARCHAR(100) NOT NULL,
+  Hazszam VARCHAR(20) NOT NULL,
+  IranyitoSzam VARCHAR(10) NOT NULL,
+  PRIMARY KEY (ckod)
+);
+
+CREATE TABLE Vasarlo
+(
+  vkod INT NOT NULL,
+  nev VARCHAR(100) NOT NULL,
+  ckod INT NOT NULL,
+  PRIMARY KEY (vkod),
+  FOREIGN KEY (ckod) REFERENCES Cim(ckod)
+);
+
+CREATE TABLE Pizza
+(
+  pkod INT NOT NULL,
+  nev VARCHAR(100) NOT NULL,
+  ar INT NOT NULL,
+  meret INT NOT NULL,
+  PRIMARY KEY (pkod),
+  UNIQUE (nev)
+);
+
+CREATE TABLE Rendeles
+(
+  rkod INT NOT NULL,
+  darab INT NOT NULL,
+  allapot VARCHAR(30) NOT NULL,
+  datum DATE NOT NULL,
+  pkod INT NOT NULL,
+  vkod INT NOT NULL,
+  PRIMARY KEY (rkod),
+  FOREIGN KEY (pkod) REFERENCES Pizza(pkod),
+  FOREIGN KEY (vkod) REFERENCES Vasarlo(vkod)
+);
+
+
+
+Tábla feltöltés:
+
+INSERT INTO Cim (ckod, Varos, Terseg, Hazszam, IranyitoSzam) VALUES
+(1, 'Budapest', 'Kossuth Lajos utca', '12', '1053'),
+(2, 'Miskolc', 'Széchenyi utca', '45', '3525'),
+(3, 'Debrecen', 'Piac utca', '18/A', '4025'),
+(4, 'Szeged', 'Kárász utca', '7', '6720'),
+(5, 'Győr', 'Baross Gábor út', '22', '9021'),
+(6, 'Pécs', 'Király utca', '14', '7621'),
+(7, 'Budapest', 'Andrássy út', '60', '1062'),
+(8, 'Miskolc', 'Bajcsy-Zsilinszky út', '10', '3527'),
+(9, 'Eger', 'Dobó István tér', '3', '3300'),
+(10, 'Debrecen', 'Csapó utca', '30', '4029'),
+(11, 'Nyíregyháza', 'Kossuth tér', '5', '4400'),
+(12, 'Budapest', 'Váci utca', '81', '1056'),
+(13, 'Székesfehérvár', 'Fő utca', '9', '8000'),
+(14, 'Szeged', 'Tisza Lajos körút', '42', '6722');
+
+
+Vasarlo tábla feltöltése:
+INSERT INTO Vasarlo (vkod, nev, ckod) VALUES
+(1, 'Kovács János', 1),
+(2, 'Szabó Eszter', 2),
+(3, 'Nagy Gábor', 3),
+(4, 'Kiss Anna', 4),
+(5, 'Tóth Péter', 5),
+(6, 'Varga Zsófia', 6),
+(7, 'Horváth Máté', 2),
+(8, 'Farkas László', 7),
+(9, 'Balogh Katalin', 8),
+(10, 'Molnár Tamás', 9),
+(11, 'Lakatos Dóra', 10),
+(12, 'Takács Bence', 11),
+(13, 'Juhász Petra', 12),
+(14, 'Papp Zoltán', 13),
+(15, 'Németh Réka', 14);
+
+Pizza tábla feltöltése:
+INSERT INTO Pizza (pkod, nev, ar, meret) VALUES
+(1, 'Margherita', 3100, 32),
+(2, 'Sonkás-kukoricás', 3400, 32),
+(3, 'Magyaros', 3800, 36),
+(4, 'Négysajtos', 4200, 45),
+(5, 'Húsimádó', 4000, 48),
+(6, 'Mexikói', 3600, 28),
+(7, 'Hawaii', 3300, 24),
+(8, 'Songoku', 4400, 40);
+
+Rendeles tábla feltöltése (10 sor):
+INSERT INTO Rendeles (rkod, darab, allapot, datum, pkod, vkod) VALUES
+(1, 2, 'Kiszállítva', '2026-11-20', 1, 1),
+(2, 1, 'Kiszállítva', '2026-11-21', 5, 2),
+(3, 3, 'Kiszállítva', '2026-11-22', 3, 3),
+(4, 1, 'Folyamatban', '2026-11-25', 6, 4),
+(5, 2, 'Kiszállítva', '2026-11-26', 2, 5),
+(6, 1, 'Törölve', '2026-11-26', 7, 6),
+(7, 2, 'Kiszállítva', '2026-11-27', 5, 1),
+(8, 1, 'Folyamatban', '2026-11-28', 8, 7),
+(9, 4, 'Kiszállítva', '2026-11-28', 4, 3),
+(10, 1, 'Folyamatban', '2026-11-29', 5, 4),
+(11, 2, 'Kiszállítva', '2026-11-20', 2, 8),
+(12, 1, 'Kiszállítva', '2026-11-21', 5, 9),
+(13, 3, 'Kiszállítva', '2026-11-22', 1, 10),
+(14, 2, 'Törölve', '2026-11-23', 4, 11),
+(15, 1, 'Kiszállítva', '2026-11-24', 8, 12),
+(16, 4, 'Kiszállítva', '2026-11-25', 5, 13),
+(17, 2, 'Folyamatban', '2026-11-27', 3, 14),
+(18, 1, 'Kiszállítva', '2026-11-28', 6, 15),
+(19, 2, 'Folyamatban', '2026-11-29', 7, 8),
+(20, 1, 'Kiszállítva', '2026-11-29', 5, 11);
